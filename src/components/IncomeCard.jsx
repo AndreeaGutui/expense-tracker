@@ -14,6 +14,7 @@ export default function IncomeCard({ onSave }){
     const [amount, setAmount] = useState('');
     const [currency, setCurrency] = useState('RON');
     const [error, setError] = useState('');
+    
 
     function handleSubmit(event) {
 
@@ -41,17 +42,12 @@ export default function IncomeCard({ onSave }){
     }
 
     return(
-        <Card variant="outlined" sx={{ width: '100%', maxWidth: 420 }}>
-      <CardContent>
-        <Stack component="form" spacing={2} onSubmit={handleSubmit}>
-          <div>
-            <Typography variant="h6" component="h2">
-              Add income
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Enter the amount you received and choose the currency.
-            </Typography>
-          </div>
+        <Card className="form-card" variant="outlined">
+      <CardContent sx={{ display: 'flex', flex: 1 }}>
+        <Stack component="form" spacing={2} useFlexGap sx={{ flex: 1, minWidth: 0 }} onSubmit={handleSubmit}>
+          <Typography variant="h6" component="h2">
+            Add income
+          </Typography>
 
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
             <TextField
@@ -80,7 +76,24 @@ export default function IncomeCard({ onSave }){
             </TextField>
           </Stack>
 
-          <Button type="submit" variant="contained">
+          <Typography variant="body2" color="text.secondary">
+            Enter the amount you received and choose the currency.
+          </Typography>
+
+          <Button
+            type="submit"
+            variant="contained"
+            disableElevation
+            sx={{
+              bgcolor: '#18745d',
+              '&:hover': { bgcolor: '#125b49' },
+              borderRadius: 2,
+              py: 1.15,
+              mt: 'auto',
+              textTransform: 'none',
+              fontWeight: 600,
+            }}
+          >
             Save income
           </Button>
         </Stack>
